@@ -1,0 +1,30 @@
+---
+import { file } from 'astro/loaders';
+import { defineCollection } from 'astro:content';
+import Welcome from '~/components/Welcome.astro';
+import Layout from '~/layouts/Layout.astro';
+import { RaylibTs } from '~/thirdparty/zozlib.js/raylib';
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// const raylibJs = new RaylibTs();
+
+// TODO: This doesn't work, a script tag + demo.wasm in public/ is required
+// await raylibJs.start({
+// 	wasmPath: "/demo.wasm",
+// 	canvasId: "demo"
+// });
+
+---
+
+<Layout>
+	<canvas id="demo"></canvas>
+	<script>
+		import { RaylibTs } from '~/thirdparty/zozlib.js/raylib';
+		const raylibJs = new RaylibTs();
+		await raylibJs.start({
+			wasmPath: "/demo.wasm",
+			canvasId: "demo"
+		});
+	</script>
+</Layout>
